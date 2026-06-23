@@ -10,7 +10,7 @@ DATABASE_URL = f"sqlite:///{DATA_DIR / 'hk_erp.db'}"
 
 engine = create_engine(
     DATABASE_URL,
-    connect_args={"check_same_thread": False},
+    connect_args={"check_same_thread": False, "timeout": 30},
 )
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
@@ -29,4 +29,6 @@ def get_db():
 
 
 def init_db():
+    import app.customer_mgmt.models  # noqa: F401 — register ORM models
+
     Base.metadata.create_all(bind=engine)

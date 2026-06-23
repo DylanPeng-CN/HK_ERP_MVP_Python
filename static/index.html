@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HK ERP MVP</title>
   <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="stylesheet" href="/static/css/modules/customer_mgmt/business_leads.css">
 </head>
 <body>
   <div class="app-layout">
@@ -59,9 +60,47 @@
         </section>
 
         <section class="module-panel" id="panel-customer_mgmt" data-module="customer_mgmt" hidden>
-          <div class="panel-placeholder">
-            <p>客户管理模块开发中。</p>
-            <p>将用于管理客户资料、联系人、品牌类型。</p>
+          <div class="product-line-layout">
+            <aside class="sub-sidebar" aria-label="客户管理子导航">
+              <button type="button" class="sub-nav-item active" data-subpage="business_leads">业务线索</button>
+            </aside>
+            <div class="sub-content">
+              <div class="sub-panel active" id="subpanel-business_leads" data-subpage="business_leads">
+                <div class="leads-toolbar">
+                  <div class="lead-tabs" role="tablist" aria-label="线索分类">
+                    <button type="button" class="lead-tab active" data-lead-type="all" role="tab" aria-selected="true">所有线索</button>
+                    <button type="button" class="lead-tab" data-lead-type="building" role="tab" aria-selected="false">楼盘线索</button>
+                    <button type="button" class="lead-tab" data-lead-type="department" role="tab" aria-selected="false">部门线索</button>
+                    <button type="button" class="lead-tab" data-lead-type="personal" role="tab" aria-selected="false">个人线索</button>
+                  </div>
+                </div>
+
+                <div class="leads-status" id="leads-status" hidden></div>
+
+                <div class="leads-table-wrap">
+                  <table class="leads-table" id="leads-table">
+                    <thead>
+                      <tr>
+                        <th>客户</th>
+                        <th>电话</th>
+                        <th>楼盘名称</th>
+                        <th>跟踪日志</th>
+                        <th>预约时间</th>
+                        <th>跟单部门</th>
+                        <th>跟单人员</th>
+                      </tr>
+                    </thead>
+                    <tbody id="leads-table-body"></tbody>
+                  </table>
+                </div>
+
+                <div class="leads-pagination" id="leads-pagination">
+                  <button type="button" class="page-btn" id="leads-prev-btn" disabled>上一页</button>
+                  <span class="page-info" id="leads-page-info">第 1 页 / 共 1 页</span>
+                  <button type="button" class="page-btn" id="leads-next-btn" disabled>下一页</button>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -89,6 +128,7 @@
     </div>
   </div>
 
+  <script src="/static/js/modules/customer_mgmt/business_leads.js"></script>
   <script src="/static/js/main.js"></script>
 </body>
 </html>

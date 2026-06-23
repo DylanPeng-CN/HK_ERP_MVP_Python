@@ -1,0 +1,184 @@
+/* Customer management — business leads sub-page */
+
+.product-line-layout {
+  display: flex;
+  gap: 1rem;
+  min-height: 480px;
+}
+
+.sub-sidebar {
+  width: 140px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  background: #fff;
+  border: 1px solid #dde1e6;
+  border-radius: 8px;
+  align-self: flex-start;
+}
+
+.sub-nav-item {
+  padding: 0.55rem 0.75rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #5a6270;
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.sub-nav-item:hover {
+  background: #f0f2f5;
+  color: #1a1a2e;
+}
+
+.sub-nav-item.active {
+  background: rgba(74, 108, 247, 0.12);
+  color: #4a6cf7;
+  font-weight: 500;
+}
+
+.sub-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.sub-panel {
+  background: #fff;
+  border: 1px solid #dde1e6;
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.leads-toolbar {
+  margin-bottom: 1rem;
+}
+
+.lead-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.lead-tab {
+  padding: 0.45rem 1rem;
+  border: 1px solid #dde1e6;
+  border-radius: 20px;
+  background: #f8f9fb;
+  color: #5a6270;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.lead-tab:hover {
+  border-color: #b8c0cc;
+  color: #1a1a2e;
+}
+
+.lead-tab.active {
+  background: #4a6cf7;
+  border-color: #4a6cf7;
+  color: #fff;
+}
+
+.leads-status {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: #5a6270;
+  font-size: 0.9rem;
+}
+
+.leads-status.is-error {
+  color: #e05a5a;
+}
+
+.leads-table-wrap {
+  overflow-x: auto;
+}
+
+.leads-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.leads-table th,
+.leads-table td {
+  padding: 0.75rem 0.6rem;
+  border-bottom: 1px solid #eef0f3;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.leads-table th {
+  background: #f8f9fb;
+  color: #5a6270;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.leads-table tbody tr:hover {
+  background: #fafbfc;
+}
+
+.leads-table .col-building {
+  text-align: left;
+  max-width: 200px;
+  word-break: break-word;
+}
+
+.leads-table .col-follow {
+  white-space: nowrap;
+  color: #4a6cf7;
+}
+
+.appointment-date {
+  display: block;
+  font-weight: 500;
+}
+
+.appointment-time {
+  display: block;
+  font-size: 0.8rem;
+  color: #5a6270;
+}
+
+.leads-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eef0f3;
+}
+
+.page-btn {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid #dde1e6;
+  border-radius: 6px;
+  background: #fff;
+  color: #1a1a2e;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.page-btn:hover:not(:disabled) {
+  border-color: #4a6cf7;
+  color: #4a6cf7;
+}
+
+.page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.page-info {
+  font-size: 0.875rem;
+  color: #5a6270;
+}

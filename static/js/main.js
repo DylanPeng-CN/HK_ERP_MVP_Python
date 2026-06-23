@@ -6,6 +6,12 @@ const MODULE_META = {
   customer_mgmt: {
     title: "客户管理",
     desc: "管理客户资料、联系人、品牌类型",
+    subpages: {
+      business_leads: {
+        title: "业务线索",
+        desc: "查看和分类管理业务线索跟进情况",
+      },
+    },
   },
   project_mgmt: {
     title: "项目管理",
@@ -47,6 +53,25 @@ function renderDashboardStats(data) {
   }
 }
 
+function isAppShell() {
+  return Boolean(
+    document.getElementById("module-title") &&
+      document.getElementById("module-desc") &&
+      document.querySelector(".sidebar-nav")
+  );
+}
+
+function setModuleHeader(title, desc) {
+  const titleEl = document.getElementById("module-title");
+  const descEl = document.getElementById("module-desc");
+  if (titleEl) {
+    titleEl.textContent = title;
+  }
+  if (descEl) {
+    descEl.textContent = desc;
+  }
+}
+
 function switchModule(moduleId) {
   const meta = MODULE_META[moduleId];
   if (!meta) {
@@ -63,8 +88,55 @@ function switchModule(moduleId) {
     panel.classList.toggle("active", isActive);
   });
 
-  document.getElementById("module-title").textContent = meta.title;
-  document.getElementById("module-desc").textContent = meta.desc;
+  let title = meta.title;
+  let desc = meta.desc;
+
+  if (moduleId === "customer_mgmt" && meta.subpages) {
+    const activeSub = document.querySelector("#panel-customer_mgmt .sub-nav-item.active");
+    const subKey = activeSub ? activeSub.dataset.subpage : "business_leads";
+    const subMeta = meta.subpages[subKey];
+    if (subMeta) {
+      title = `${meta.title} · ${subMeta.title}`;
+      desc = subMeta.desc;
+    }
+  }
+
+  setModuleHeader(title, desc);
+
+  if (moduleId === "customer_mgmt" && window.BusinessLeadsPage) {
+    window.BusinessLeadsPage.onActivated();
+  }
+}
+
+function initCustomerMgmtSubNav() {
+  const panel = document.getElementById("panel-customer_mgmt");
+  if (!panel) {
+    return;
+  }
+
+  panel.querySelectorAll(".sub-nav-item").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const subpage = btn.dataset.subpage;
+
+      panel.querySelectorAll(".sub-nav-item").forEach((item) => {
+        item.classList.toggle("active", item.dataset.subpage === subpage);
+      });
+
+      panel.querySelectorAll(".sub-panel").forEach((subPanel) => {
+        subPanel.classList.toggle("active", subPanel.dataset.subpage === subpage);
+      });
+
+      const meta = MODULE_META.customer_mgmt;
+      const subMeta = meta.subpages && meta.subpages[subpage];
+      if (subMeta) {
+        setModuleHeader(`${meta.title} · ${subMeta.title}`, subMeta.desc);
+      }
+
+      if (subpage === "business_leads" && window.BusinessLeadsPage) {
+        window.BusinessLeadsPage.onActivated();
+      }
+    });
+  });
 }
 
 function initNavigation() {
@@ -76,7 +148,12 @@ function initNavigation() {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
+  if (!isAppShell()) {
+    return;
+  }
+
   initNavigation();
+  initCustomerMgmtSubNav();
   switchModule("dashboard");
 
   try {
