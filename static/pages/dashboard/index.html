@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - HK ERP MVP</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Dashboard 看板</h1>
+    <p class="subtitle">展示项目、任务、客户等统计信息</p>
+  </header>
+  <main class="container">
+    <section class="summary-bar" id="dashboard-detail">
+      <div class="summary-item">
+        <span class="summary-label">客户数量</span>
+        <span class="summary-value" id="detail-customers">-</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">项目数量</span>
+        <span class="summary-value" id="detail-projects">-</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">任务数量</span>
+        <span class="summary-value" id="detail-tasks">-</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">进行中项目</span>
+        <span class="summary-value" id="detail-active-projects">-</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">逾期任务</span>
+        <span class="summary-value" id="detail-overdue-tasks">-</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">AI Brief 数量</span>
+        <span class="summary-value" id="detail-ai-briefs">-</span>
+      </div>
+    </section>
+    <p class="page-link"><a href="/">← 返回首页</a></p>
+  </main>
+  <script src="/static/js/modules/dashboard.js"></script>
+</body>
+</html>

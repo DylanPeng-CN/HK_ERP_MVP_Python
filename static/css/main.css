@@ -1,0 +1,242 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #f4f6f8;
+  color: #1a1a2e;
+  line-height: 1.5;
+}
+
+/* ── App shell: sidebar + main ── */
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: #1a1a2e;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-brand {
+  padding: 1.25rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-brand h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.sidebar-brand p {
+  margin: 0;
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 0;
+}
+
+.nav-item {
+  display: block;
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.nav-item.active {
+  background: rgba(74, 108, 247, 0.25);
+  color: #fff;
+  border-left: 3px solid #4a6cf7;
+  padding-left: calc(1rem - 3px);
+}
+
+.main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.main-header {
+  padding: 1.25rem 1.5rem;
+  background: #fff;
+  border-bottom: 1px solid #dde1e6;
+}
+
+.main-header h2 {
+  margin: 0 0 0.15rem;
+  font-size: 1.25rem;
+}
+
+.main-header p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #5a6270;
+}
+
+.main-content {
+  flex: 1;
+  padding: 1.5rem;
+}
+
+.module-panel[hidden] {
+  display: none;
+}
+
+/* ── Dashboard stats ── */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.stat-card {
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid #dde1e6;
+  border-radius: 8px;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.8rem;
+  color: #5a6270;
+  margin-bottom: 0.35rem;
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #4a6cf7;
+}
+
+.stat-value.stat-warning {
+  color: #e05a5a;
+}
+
+/* ── Module placeholder ── */
+
+.panel-placeholder {
+  max-width: 480px;
+  padding: 2rem;
+  background: #fff;
+  border: 1px solid #dde1e6;
+  border-radius: 8px;
+}
+
+.panel-placeholder p {
+  margin: 0 0 0.5rem;
+  color: #5a6270;
+}
+
+.panel-placeholder p:first-child {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #1a1a2e;
+}
+
+/* ── Legacy standalone pages ── */
+
+.site-header {
+  background: #1a1a2e;
+  color: #fff;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.site-header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+}
+
+.subtitle {
+  margin: 0;
+  opacity: 0.85;
+  font-size: 0.95rem;
+}
+
+.container {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border: 1px solid #dde1e6;
+  border-radius: 8px;
+}
+
+.summary-item {
+  flex: 1;
+  min-width: 120px;
+  text-align: center;
+}
+
+.summary-label {
+  display: block;
+  font-size: 0.8rem;
+  color: #5a6270;
+  margin-bottom: 0.25rem;
+}
+
+.summary-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #4a6cf7;
+}
+
+.page-placeholder {
+  max-width: 640px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #dde1e6;
+  text-align: center;
+}
+
+.page-placeholder a {
+  color: #4a6cf7;
+}
+
+.page-link {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.page-link a {
+  color: #4a6cf7;
+}
