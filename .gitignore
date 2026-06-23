@@ -6,8 +6,7 @@ __pycache__/
 venv/
 env/
 
-# Database
-data/*.db
+# Database journal (keep .db files tracked)
 data/*.db-journal
 
 # IDE / OS
